@@ -1,0 +1,30 @@
+# Create a survey with questions
+curl -X POST http://localhost:8080/api/surveys \
+  -H "Content-Type: application/json" \
+  -d '{
+    "surveyName": "Customer Satisfaction 2025",
+    "surveyTypeId": 1,
+    "activeSurvey": true,
+    "questions": [
+      "How satisfied are you with our service?",
+      "How likely are you to recommend us?"
+    ]
+  }'
+
+# Store a response
+curl -X POST http://localhost:8080/api/survey-responses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "surveyId": 1,
+    "surveyQuestionId": 1,
+    "responseData": {
+      "rating": 5,
+      "comment": "Great service!"
+    }
+  }'
+
+# Fetch all responses
+curl http://localhost:8080/api/survey-responses
+
+# Fetch responses for a specific survey
+curl http://localhost:8080/api/survey-responses/by-survey/1
